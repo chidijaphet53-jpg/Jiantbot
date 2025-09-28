@@ -1,0 +1,49 @@
+// Import required libraries
+const { Client } = require("whatsapp-web.js");
+const qrcode = require("qrcode-terminal");
+
+// Create client
+const client = new Client();
+
+// Generate QR code for login
+client.on("qr", qr => {
+    qrcode.generate(qr, { small: true });
+    console.log("📲 Scan this QR code with your WhatsApp.");
+});
+
+// Confirm when bot is ready
+client.on("ready", () => {
+    console.log("✅ Bot don ready! 🚀");
+});
+
+// Listen for messages
+client.on("message", message => {
+    const text = message.body.toLowerCase();
+
+    if (text === "hi" || text === "hello") {
+        message.reply("👋🏽 How you dey? This na your bot!");
+    } 
+    else if (text === "price") {
+        message.reply("💵 Our product price na ₦10,000 only.");
+    } 
+    else if (text === "location") {
+        message.reply("📍 We dey Lagos, Alaba International Market.");
+    } 
+    else if (text === "help") {
+        message.reply("🤖 I fit answer:\n- hi/hello\n- price\n- location\n- help");
+    }
+});
+
+// Initialize client
+client.initialize();{
+  "name": "whatsapp-bot",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "whatsapp-web.js": "^1.23.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}
